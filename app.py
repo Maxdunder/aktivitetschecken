@@ -338,7 +338,7 @@ def admin():
     users = conn.execute("SELECT * FROM users").fetchall()
     if not is_admin(get_session_user()):
         return "Forbidden", 403
- owners = {u["id"]: u for u in users}          # lets the template look up a user by id
+    owners = {u["id"]: u for u in users}          # lets the template look up a user by id
     activities = read_json_list(ACTIVITIES_FILE)  # approved activities
     pending_count = len(read_json_list(PENDING_FILE))
 
