@@ -1,13 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="sv">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EventHub Admin – Aktiviteter</title>
-    <link rel="stylesheet" href="../static/admin.css">
-      <link rel="stylesheet" href="../static/menu.css">
-     <script src="{{ url_for('static', filename='menu.js') }}" defer></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='menu.css') }}">
+    <script src="{{ url_for('static', filename='menu.js') }}" defer></script>
 </head>
 <body>
 
@@ -33,108 +32,109 @@
             <span></span>
             <p>Admin</p>
         </header>
-<div class="tab-panel" id="panel-activityrequests">
-    
-        <h1>Aktivitetsförfrågningar</h1>
-        <p>Granska användarnas aktiviteter och välj om de ska godkännas eller avslås.</p>
 
-        <div class="stats">
-            <div class="card">
-                <p>Totala förfrågningar</p>
-                <h2 id="total-count">3</h2>
+        <!-- Tab: Väntande aktiviteter -->
+        <div class="tab-panel" id="panel-activityrequests">
+
+            <h1>Aktivitetsförfrågningar</h1>
+            <p>Granska användarnas aktiviteter och välj om de ska godkännas eller avslås.</p>
+
+            <div class="stats">
+                <div class="card">
+                    <p>Totala förfrågningar</p>
+                    <h2 id="total-count">0</h2>
+                </div>
+
+                <div class="card">
+                    <p>Väntar på svar</p>
+                    <h2 id="pending-count">0</h2>
+                </div>
+
+                <div class="card">
+                    <p>Godkända</p>
+                    <h2 id="approved-count">0</h2>
+                </div>
             </div>
 
-            <div class="card">
-                <p>Väntar på svar</p>
-                <h2 id="pending-count">3</h2>
-            </div>
+            <section class="activityrequests">
 
-            <div class="card">
-                <p>Godkända</p>
-                <h2 id="approved-count">0</h2>
-            </div>
+                <div class="toolbar">
+                    <input
+                        id="search"
+                        type="search"
+                        placeholder="⌕ Sök aktivitet eller användare..."
+                        aria-label="Sök aktivitet eller användare"
+                    >
+
+                    <select id="status-filter">
+                        <option value="all">Alla statusar</option>
+                        <option value="pending">Väntar</option>
+                        <option value="approved">Godkänd</option>
+                        <option value="rejected">Avslagen</option>
+                    </select>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aktivitet</th>
+                            <th>Användare</th>
+                            <th>Datum</th>
+                            <th>Plats</th>
+                            <th>Status</th>
+                            <th>Åtgärder</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="request-list">
+                    </tbody>
+                </table>
+
+                <p id="empty-message" class="empty-message" hidden>
+                    Inga förfrågningar hittades.
+                </p>
+
+            </section>
         </div>
 
-        <section class="activityrequests" id="panel-activityrequests">
+        <!-- Tab: Användare -->
+        <div class="tab-panel" id="panel-users" hidden>
+            <h1>Användare</h1>
+            <p>Alla registrerade användare.</p>
 
-            <div class="toolbar">
-                <input
-                    id="search"
-                    type="search"
-                    placeholder="⌕ Sök aktivitet eller användare..."
-                    aria-label="Sök aktivitet eller användare"
-                >
-
-                <select id="status-filter">
-                    <option value="all">Alla statusar</option>
-                    <option value="pending">Väntar</option>
-                    <option value="approved">Godkänd</option>
-                    <option value="rejected">Avslagen</option>
-                </select>
+            <div class="stats">
+                <div class="card">
+                    <p>Antal användare</p>
+                    <h2>{{ users|length }}</h2>
+                </div>
             </div>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Aktivitet</th>
-                        <th>Användare</th>
-                        <th>Datum</th>
-                        <th>Plats</th>
-                        <th>Status</th>
-                        <th>Åtgärder</th>
-                    </tr>
-                </thead>
+            <section class="users">
 
-                <tbody id="request-list">
-                </tbody>
-            </table>
+                <div class="toolbar">
+                    <input
+                        id="user-search"
+                        type="search"
+                        placeholder="⌕ Sök användare..."
+                        aria-label="Sök användare"
+                    >
+                </div>
 
-            <p id="empty-message" class="empty-message" hidden>
-                Inga förfrågningar hittades.
-            </p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Namn</th>
+                            <th>ID</th>
+                            <th>Email</th>
+                            <th>Telefon</th>
+                            <th>Företag</th>
+                            <th>Admin</th>
+                            <th>Skapad</th>
+                        </tr>
+                    </thead>
 
-        </section>
-    </div>
-        
-<div class="tab-panel" id="panel-users" hidden>
-        <h1>Användare</h1>
-        <p>ggs</p>
-
-        <div class="stats">
-            <div class="card">
-                <p>Antal användare</p>
-                <h2 id="total-count">3</h2>
-            </div>
-        </div>
-
-        <section class="users" id="panel-users">
-
-            <div class="toolbar">
-                <input
-                    id="search"
-                    type="search"
-                    placeholder="⌕ Sök användare..."
-                    aria-label="Sök användare"
-                >
-            </div>
-
-            <table>
-                <thead>
-                <tr>
-                    <th>Namn</th>
-                    <th>ID</th>
-                    <th>Email</th>
-                    <th>Telefon</th>
-                    <th>Företag</th>
-                    <th>Admin</th>
-                    <th>Skapad</th>
-                    <th>Åtgärder</th>
-                </tr>
-            </thead>
-               
-                  <tbody id="request-list">
-                       <thead>
-                            {% for user in users %}
+                    <tbody id="user-list">
+                        {% for user in users %}
                         <tr>
                             <td>{{ user['name'] }}</td>
                             <td>{{ user['id'] }}</td>
@@ -143,93 +143,92 @@
                             <td>{{ user['company'] }}</td>
                             <td>{{ 'Ja' if user['admin'] else 'Nej' }}</td>
                             <td>{{ user['created_at'] }}</td>
-                            </tr>
-                            {% endfor %}
-                        </thead>
-                </tbody>
-            </table>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
 
-            <p id="empty-message" class="empty-message" hidden>
-                Inga användare hittades.
-            </p>
+                <p id="user-empty-message" class="empty-message" {% if users %}hidden{% endif %}>
+                    Inga användare hittades.
+                </p>
 
-            
-
-        </section>
-        <button class="edit-users"><a href="{{ url_for('users') }}" class="edit-users">Redigera Användare</a></button>
-    </div>
-        <div class="tab-panel" id="panel-allactivitys" hidden>
-    
-        <h1>Aktivitetsförfrågningar</h1>
-        <p>alla aktiviteter</p>
-
-        <div class="stats">
-            <div class="card">
-                <p>Alla aktiviteter</p>
-                <h2 id="total-count">3</h2>
-            </div>
-
-            <div class="card">
-                <p>Väntar på svar</p>
-                <h2 id="pending-count">3</h2>
-            </div>
-
-            <div class="card">
-                <p>Godkända</p>
-                <h2 id="approved-count">0</h2>
-            </div>
+            </section>
         </div>
 
-        <section class="allactivitys" id="panel-allactivitys">
+        <!-- Tab: Alla aktiviteter -->
+        <div class="tab-panel" id="panel-allactivitys" hidden>
 
-            <div class="toolbar">
-                <input
-                    id="search"
-                    type="search"
-                    placeholder="⌕ Sök aktivitet eller användare..."
-                    aria-label="Sök aktivitet eller användare"
-                >
+            <h1>Alla aktiviteter</h1>
+            <p>Alla godkända aktiviteter som visas på kartan.</p>
 
-                <select id="status-filter">
-                    <option value="all">Alla statusar</option>
-                    <option value="pending">Väntar</option>
-                    <option value="approved">Godkänd</option>
-                    <option value="rejected">Avslagen</option>
-                </select>
+            <div class="stats">
+                <div class="card">
+                    <p>Godkända aktiviteter</p>
+                    <h2>{{ activities|length }}</h2>
+                </div>
+
+                <div class="card">
+                    <p>Väntar på svar</p>
+                    <h2>{{ pending_count }}</h2>
+                </div>
             </div>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Aktivitet</th>
-                        <th>Användare</th>
-                        <th>Datum</th>
-                        <th>Plats</th>
-                        <th>företag</th>
-                        <th>Åtgärder</th>
-                    </tr>
-                </thead>
+            <section class="allactivitys">
 
-                <tbody id="request-list">
-                </tbody>
-            </table>
+                <div class="toolbar">
+                    <input
+                        id="all-search"
+                        type="search"
+                        placeholder="⌕ Sök aktivitet eller användare..."
+                        aria-label="Sök aktivitet eller användare"
+                    >
+                </div>
 
-            <p id="empty-message" class="empty-message" hidden>
-                Inga förfrågningar hittades.
-            </p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aktivitet</th>
+                            <th>Användare</th>
+                            <th>Datum och tid</th>
+                            <th>Plats</th>
+                            <th>Företag</th>
+                            <th>Åtgärder</th>
+                        </tr>
+                    </thead>
 
-        </section>
-    </div>
-        <p class="note">
-            Exempeldata: ändringar visas direkt på sidan.
-            För att spara beslut permanent behöver knapparna
-            kopplas till databasen.
-        </p>
+                    <tbody id="all-list">
+                        {% for a in activities %}
+                        {% set owner = owners.get(a['user_id']) %}
+                        <tr>
+                            <td>{{ a['title'] }}</td>
+                            <td>{{ owner['name'] if owner else 'Okänd' }}</td>
+                            <td>{{ a['date'] }} · {{ a['time'] }}</td>
+                            <td>{{ a['location'] }}</td>
+                            <td>{{ (owner['company'] if owner else '') or '–' }}</td>
+                            <td class="actions">
+                                {% if a['id'] %}
+                                <form method="POST"
+                                      action="{{ url_for('delete_activity', activity_id=a['id']) }}"
+                                      onsubmit='return confirm({{ ("Ta bort aktiviteten " ~ a["title"] ~ "?")|tojson }});'>
+                                    <button type="submit" class="reject">Ta bort</button>
+                                </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <p id="all-empty-message" class="empty-message" {% if activities %}hidden{% endif %}>
+                    Inga aktiviteter hittades.
+                </p>
+
+            </section>
+        </div>
 
     </main>
 
     <script>
-        
 const requestList = document.getElementById("request-list");
 const searchInput = document.getElementById("search");
 const statusFilter = document.getElementById("status-filter");
@@ -237,7 +236,7 @@ const statusFilter = document.getElementById("status-filter");
 let activities = [];
 let approvedCount = 0;
 
-// Load activities from Flask
+// Load pending activities from Flask
 async function loadActivities() {
     try {
         const response = await fetch("/api/admin/pending");
@@ -252,8 +251,6 @@ async function loadActivities() {
         approvedCount = data.approved_count;
 
         renderActivities();
-
-        console.log("Activities loaded:", activities);
 
     } catch (error) {
         console.error("Could not load activities:", error);
@@ -331,7 +328,7 @@ function updateCounts() {
         approvedCount;
 }
 
-// Search and filter
+// Search and filter (pending table)
 function filterRequests() {
     const search = searchInput.value.toLowerCase();
     const filter = statusFilter.value;
@@ -389,14 +386,35 @@ requestList.addEventListener("click", async event => {
     }
 });
 
-// Search and filter listeners
 searchInput.addEventListener("input", filterRequests);
 statusFilter.addEventListener("change", filterRequests);
 
+// Simple search for the users table and the all-activities table
+function wireSearch(inputId, listId, emptyId) {
+    const input = document.getElementById(inputId);
+    const list = document.getElementById(listId);
+    const empty = document.getElementById(emptyId);
+    if (!input || !list) return;
+
+    input.addEventListener("input", () => {
+        const query = input.value.toLowerCase();
+        let visible = 0;
+
+        list.querySelectorAll("tr").forEach(row => {
+            const match = row.textContent.toLowerCase().includes(query);
+            row.hidden = !match;
+            if (match) visible++;
+        });
+
+        empty.hidden = visible !== 0;
+    });
+}
+
+wireSearch("user-search", "user-list", "user-empty-message");
+wireSearch("all-search", "all-list", "all-empty-message");
+
 // Initial load
 loadActivities();
-
-
     </script>
 
 </body>
