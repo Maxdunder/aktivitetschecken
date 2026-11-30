@@ -208,11 +208,13 @@
                 </thead>
 
                 <tbody id="request-list">
+                    {% for a in activities %}
                     <td>{{ a['title'] }}</td>
                     <td>{{ user['name'] }}</td>
                     <td>{{ a['date'] }} · {{ a['time'] }}</td>
                     <td>{{ a['location'] }}</td>
-                    <td>{{ user['company'] }}</td>     
+                    <td>{{ user['company'] }}</td> 
+                     {% endfor %}
                 </tbody>
             </table>
   {% endif %}
