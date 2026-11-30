@@ -192,6 +192,7 @@
                             <th>Datum och tid</th>
                             <th>Plats</th>
                             <th>Företag</th>
+                            <th>Åtgärder</th>
                         </tr>
                     </thead>
 
@@ -204,6 +205,15 @@
                             <td>{{ a['date'] }} · {{ a['time'] }}</td>
                             <td>{{ a['location'] }}</td>
                             <td>{{ (owner['company'] if owner else '') or '–' }}</td>
+                            <td class="actions">
+                                {% if a['id'] %}
+                                <form method="POST"
+                                      action="{{ url_for('delete_activity', activity_id=a['id']) }}"
+                                      onsubmit='return confirm({{ ("Ta bort aktiviteten " ~ a["title"] ~ "?")|tojson }});'>
+                                    <button type="submit" class="reject">Ta bort</button>
+                                </form>
+                                {% endif %}
+                            </td>
                         </tr>
                         {% endfor %}
                     </tbody>
