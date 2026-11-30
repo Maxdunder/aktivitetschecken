@@ -194,13 +194,13 @@
                     <option value="rejected">Avslagen</option>
                 </select>
             </div>
-
+  {% if activities %}
             <table>
                 <thead>
                     <tr>
                         <th>Aktivitet</th>
                         <th>Användare</th>
-                        <th>Datum</th>
+                        <th>Datum och tid</th>
                         <th>Plats</th>
                         <th>företag</th>
                         <th>Åtgärder</th>
@@ -208,9 +208,14 @@
                 </thead>
 
                 <tbody id="request-list">
+                    <td>{{ a['title'] }}</td>
+                    <td>{{ user['name'] }}</td>
+                    <td>{{ a['date'] }} · {{ a['time'] }}</td>
+                    <td>{{ a['location'] }}</td>
+                    <td>{{ user['company'] }}</td>     
                 </tbody>
             </table>
-
+  {% endif %}
             <p id="empty-message" class="empty-message" hidden>
                 Inga förfrågningar hittades.
             </p>
