@@ -120,6 +120,12 @@ h1 + p {
     border-radius: 9px;
 }
 
+.edit-users{
+    background-color: rgb(84, 84, 255);
+    color: white;
+    text-decoration: none;
+}
+
 .toolbar {
     display: flex;
     gap: 10px;

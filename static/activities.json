@@ -11,7 +11,8 @@
         "image": "images/fotboll.jpg",
         "markerImage": "../images/sport.png",
         "accepted": true,
-        "user_id": 1
+        "user_id": 1,
+        "id": "634faa1b-dad4-4a9a-bf2f-60bac1c4ef47"
     },
     {
         "longitude": 17.30373085233,
@@ -25,7 +26,8 @@
         "image": "../images/image1.jpg",
         "markerImage": "images/kultur.png",
         "accepted": true,
-        "user_id": 1
+        "user_id": 1,
+        "id": "daa11860-362d-49df-a520-7c33da3251f4"
     },
     {
         "longitude": 17.30383085233,
@@ -39,7 +41,8 @@
         "image": "images/image1.jpg",
         "markerImage": "../images/kultur.png",
         "accepted": true,
-        "user_id": 1
+        "user_id": 1,
+        "id": "85cf22bf-7766-4989-a81f-369ec3373b48"
     },
     {
         "latitude": 62.4,
@@ -53,7 +56,8 @@
         "image": "/static/activity_images/f10fefed-a69b-4537-afaf-9be6b16c3bd2.jpg",
         "markerImage": "../images/sport.png",
         "accepted": true,
-        "user_id": 1
+        "user_id": 1,
+        "id": "2d08cfd4-91c5-4ffe-b58c-5e09fa69f484"
     },
     {
         "latitude": 62.38,
@@ -67,7 +71,8 @@
         "image": "/static/activity_images/9a2a7b5f-84b2-47ab-b40e-5a9acfb45ed5.jpg",
         "markerImage": "/images/Kultur.png",
         "accepted": true,
-        "user_id": 1
+        "user_id": 1,
+        "id": "0a00f140-c892-4ba2-9beb-3e94d4cfdbbd"
     },
     {
         "latitude": 62.37,
@@ -113,5 +118,20 @@
         "accepted": true,
         "user_id": 1,
         "id": "8a416146-97ed-4930-8f95-18345c10926e"
+    },
+    {
+        "latitude": 62.38690813449337,
+        "longitude": 62.38690813449337,
+        "title": "Max käk",
+        "category": "Träffar",
+        "description": "Äta max",
+        "date": "Söndag 06 December",
+        "time": "03:00-04:00",
+        "location": "Max",
+        "image": "",
+        "markerImage": null,
+        "accepted": true,
+        "user_id": 3,
+        "id": "ba36f101-39d1-4ef7-8d01-ed7b4da79f83"
     }
 ]

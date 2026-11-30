@@ -25,7 +25,7 @@
             <a href="#">Inställningar</a>
         </nav>
 
-        <a href="#" class="logout">⇥ Logga ut</a>
+        <a href="{{ url_for('logout') }}" class="logout">⇥ Logga ut</a>
     </aside>
 
     <main>
@@ -153,7 +153,10 @@
                 Inga användare hittades.
             </p>
 
+            
+
         </section>
+        <button class="edit-users"><a href="{{ url_for('users') }}" class="edit-users">Redigera Användare</a></button>
     </div>
         <div class="tab-panel" id="panel-allactivitys" hidden>
     

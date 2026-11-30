@@ -3,14 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Users Test</title>
+    <title>Edit Users</title>
+    <link rel="stylesheet" href="/static/admin.css">
 </head>
 <body>
-    <header>
+    <div>
 
         <h1>Users</h1>
 
-    </header>
+    </div>
 
     <section class="users">
 
@@ -90,6 +91,8 @@
 
     </section>
 
+    <button><a href="{{url_for('admin')}}#tab-users">Tillbaka</a></button>
+
 
     <script>
 
@@ -117,4 +120,16 @@
 
     </script>
 </body>
+
+<style>
+
+    button{
+        background-color: rgb(78, 78, 255);
+    }
+    a{
+        color: white;
+        text-decoration: none;
+    }
+
+</style>
 </html>

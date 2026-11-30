@@ -169,8 +169,8 @@ def registrera():
 
         conn = get_db()
         conn.execute(
-            "INSERT INTO users (name, email, phone, password_hash) VALUES (?, ?, ?, ?)",
-            (username, email, phone, password_hash)
+            "INSERT INTO users (name, email, phone, password_hash, admin) VALUES (?, ?, ?, ?, ?)",
+            (username, email, phone, password_hash, 0)
         )
         conn.commit()
         conn.close()
