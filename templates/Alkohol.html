@@ -29,25 +29,23 @@
 </script>
 <body>
     <!-- Övre navigeringsmeny -->
-    <header>
-        <div class="company-name">
-            <img class="logo" src="{{ url_for('static', filename='images/Eventhub.png') }}" alt="Eventhub logotyp">
+     <div class="header">
+        <div class="sidetitle">
+           <img class="logo" src="../images/Eventhub.png" />
         </div>
 
-        <nav>
-            <a href="{{ url_for('index') }}" class="nav-button activity">
-                Aktivitets checken
+        <div class="aktivbuttoncont">
+            <a class="aktivbutton active" href="{{ url_for('index') }}">
+                Aktivitets Checken
             </a>
-
-            <a href="#" class="nav-button alcohol">
+            <a class="alkbutton" href="{{ url_for('Alkohol') }}">
                 Alkohol finder
             </a>
-
-            <a href="{{ url_for('mat') }}" class="nav-button food">
+            <a class="matbutton" href="{{ url_for('mat') }}">
                 Mat klippet
             </a>
-        </nav>
-         <div class="title">
+        </div>
+        <div class="title">
             <h2>Event Hub</h2>
             <div class="dropdown">
                 <button class="dropbtn">Dropdown</button>
@@ -57,8 +55,8 @@
                 </div>
             </div>
         </div>
-    </header>
 
+    </div>
     <!-- Sökfält -->
     <div class="search-bar">
         <form method="GET" action="/">
