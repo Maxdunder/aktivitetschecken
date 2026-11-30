@@ -430,6 +430,35 @@ def users():
 
     return render_template("users.html", users=users)
 
+@app.route("/admin/activities/<activity_id>/delete", methods=["POST"])
+def delete_activity(activity_id):
+    if not is_admin(get_session_user()):
+        return "Forbidden", 403
 
+    approved = read_json_list(ACTIVITIES_FILE)
+    entry = next((a for a in approved if a.get("id") == activity_id), None)
+
+    if entry is not None:
+        # 1. remove it from the approved file (what the map reads)
+        remaining = [a for a in approved if a.get("id") != activity_id]
+        write_json_list(ACTIVITIES_FILE, remaining)
+
+        # 2. remove it from the database copy
+        try:
+            conn = get_db()
+            conn.execute("DELETE FROM map WHERE activity_id = ?", (activity_id,))
+            conn.commit()
+            conn.close()
+        except sqlite3.OperationalError:
+            pass  # the map table has no activity_id column yet
+
+        # 3. remove the uploaded image file
+        image = entry.get("image") or ""
+        if image.startswith("/static/activity_images/"):
+            image_file = os.path.join(ACTIVITY_IMAGE_DIR, os.path.basename(image))
+            if os.path.isfile(image_file):
+                os.remove(image_file)
+
+    return redirect(url_for("admin") + "#tab-allactivitys")
 if __name__ == "__main__":
     app.run(debug=True)
