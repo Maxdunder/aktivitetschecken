@@ -405,6 +405,9 @@ def users():
 
     conn = get_db()
     conn.row_factory = sqlite3.Row
+    users = conn.execute("SELECT * FROM users").fetchall()
+    if not is_admin(get_session_user()):
+        return "Forbidden", 403
 
     if request.method == "POST":
 
