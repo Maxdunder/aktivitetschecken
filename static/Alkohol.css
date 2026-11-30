@@ -173,12 +173,6 @@ body {
     width: 100px;
 }
 
-.logo {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
 nav {
     display: flex;
     gap: 25px;
