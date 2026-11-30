@@ -10,16 +10,72 @@ body {
     font-family: Arial, sans-serif;
     background-color: white;
 }
-
-/* Övre navigeringsmeny */
-header {
-    height: 80px;
-    background-color: #91C99A;
+.aktivbuttoncont {
     display: flex;
+    gap: 10px; /* space between the buttons */
+    align-self: start; /* don't auto-center vertically... */
+    margin-top: -8px; /* ...move the buttons down manually instead */
+}
+
+/* shared look for all three buttons */
+.aktivbutton,
+.alkbutton,
+.matbutton {
+    display: flex;
+    min-width: clamp(100px, 15vw, 220px); /* min, scales with window width, max */
+    height: clamp(40px, 6vw, 60px);
+    justify-content: center; /* text centered horizontally */
+    align-items: flex-start; /* text starts at the top... */
+    padding-top: clamp(12px, 2.3vw, 23px); /* ...then push it down manually */
+    padding-left: 12px; /* the button grows if the text is too long */
+    padding-right: 12px;
+    white-space: nowrap; /* keep the text on one line */
+    color: #ffffff;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: clamp(12px, 1.6vw, 20px);
+}
+
+.aktivbutton {
+    background-color: #194DE5;
+}
+.alkbutton {
+    background-color: #176b45;
+}
+.matbutton {
+    background-color: #ff3b30;
+}
+.aktivbutton:hover {
+    background-color: #0019cc;
+}
+.alkbutton:hover {
+    background-color: #125537;
+}
+.matbutton:hover {
+    background-color: #b8001f;
+}
+
+/* the button for the page you're on */
+.aktivbutton.active,
+.alkbutton.active,
+.matbutton.active {
+    padding-top: 30px; 
+    height: 75px;
+    font-size: 22px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+/* Övre navigeringsmeny */
+.header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr; /* left side | buttons | right side */
     align-items: center;
-    padding: 50px 30px;
-    border-bottom: 3px solid #75B581;
-    position: relative;
+    gap: 10px;
+    flex: 0 0 80px;
+    width: 100%;
+    padding: 0 10px;
+    background-color: #7AA3FF;
 }
 .sidetitle {
     display: flex;
