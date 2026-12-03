@@ -28,25 +28,34 @@
 </script>
 <body>
     <!-- Övre navigeringsmeny -->
-    <header>
-        <div class="company-name">
-            Företags namn
+     <div class="header">
+        <div class="sidetitle">
+           <img class="logo" src="../images/Eventhub.png" />
         </div>
 
-        <nav>
-            <a href="#" class="nav-button activity">
-                Aktivitets checken
+        <div class="aktivbuttoncont">
+            <a class="aktivbutton" href="{{ url_for('index') }}">
+                Aktivitets Checken
             </a>
-
-            <a href="#" class="nav-button alcohol">
+            <a class="alkbutton active" href="{{ url_for('Alkohol') }}">
                 Alkohol finder
             </a>
-
-            <a href="#" class="nav-button food">
+            <a class="matbutton" href="{{ url_for('mat') }}">
                 Mat klippet
             </a>
-        </nav>
-    </header>
+        </div>
+        <div class="title">
+            <h2>Event Hub</h2>
+            <div class="dropdown">
+                <button class="dropbtn">Dropdown</button>
+                <div class="dropdown-content">
+                    <a href="{{ url_for('profile') }}">profile</a>
+                   <a href="{{ url_for('admin') }}">Admin</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
 
     <!-- Sökfält -->
     <div class="search-bar">
