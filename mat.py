@@ -4,10 +4,10 @@ from flask import Flask, render_template, request
 app = Flask(__name__)
 
 restaurants = [
-    {"name": "Estreet", "price": 130, "image": "Vin_Estreet.webp", "menu": "meny/Meny_Estreet.pdf"},
-    {"name": "Pitchers", "price": 75, "image": "Öl_Pitcher.png", "menu": None},
-    {"name": "O'Learys", "price": 95, "image": "Öl_O-Learys.jpg", "menu": None},
-    {"name": "Bloco", "price": 110, "image": "Drink_bloco.png", "menu": "meny/Meny_Bloco.pdf"}
+    {"name": "Estreet", "price": 130, "image": "../images/Vin_Estreet.webp", "menu": "meny/Meny_Estreet.pdf"},
+    {"name": "Pitchers", "price": 75, "image": "../images/Öl_Pitcher.png", "menu": None},
+    {"name": "O'Learys", "price": 95, "image": "../images/Öl_O-Learys.jpg", "menu": None},
+    {"name": "Bloco", "price": 110, "image": "../images/Drink_bloco.png", "menu": "meny/Meny_Bloco.pdf"}
 ]
 
 
