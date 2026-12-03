@@ -3,7 +3,7 @@ from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
-restaurants = [
+Dricka = [
     {"name": "Estreet", "price": 120, "image": "../images/Vin_Estreet.webp", "menu": "menus/Meny_Estreet.pdf"},
     {"name": "Pitchers", "price": 75, "image": "../images/Öl_Pitcher.png", "menu": None},
     {"name": "O'Learys", "price": 95, "image": "../images/Öl_O-Learys.jpg", "menu": None},
