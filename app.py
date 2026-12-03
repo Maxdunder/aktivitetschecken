@@ -213,7 +213,7 @@ def mat():
 
 @app.route("/Alkohol")
 def Alkohol():
-    return render_template("Alkohol.html", restaurants=restaurants)
+    return render_template("Alkohol.html", Dricka=Dricka)
 
 @app.route("/registrera", methods=["GET", "POST"])
 def registrera():
