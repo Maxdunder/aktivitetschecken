@@ -152,19 +152,11 @@ def index():
 
 @app.route("/mat")
 def mat():
-    return render_template("mat.html",        restaurants=filtered_restaurants,
-        selected_restaurants=selected_restaurants,
-        selected_prices=selected_prices,
-        sort_order=sort_order,
-        search_query=search_query )
+    return render_template("mat.html", restaurants=restaurants)
 
 @app.route("/Alkohol")
 def Alkohol():
-    return render_template("Alkohol.html",         restaurants=filtered_restaurants,
-        selected_restaurants=selected_restaurants,
-        selected_prices=selected_prices,
-        sort_order=sort_order,
-        search_query=search_query)
+    return render_template("Alkohol.html", restaurants=restaurants)
 
 @app.route("/registrera", methods=["GET", "POST"])
 def registrera():
