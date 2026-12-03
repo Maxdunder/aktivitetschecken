@@ -5,6 +5,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 import json
 import uuid
 from werkzeug.utils import secure_filename
+from mat import restaurants
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATABASE = os.path.join(BASE_DIR, "database.db")
@@ -151,11 +152,19 @@ def index():
 
 @app.route("/mat")
 def mat():
-    return render_template("mat.html")
+    return render_template("mat.html",        restaurants=filtered_restaurants,
+        selected_restaurants=selected_restaurants,
+        selected_prices=selected_prices,
+        sort_order=sort_order,
+        search_query=search_query )
 
 @app.route("/Alkohol")
 def Alkohol():
-    return render_template("Alkohol.html")
+    return render_template("Alkohol.html",         restaurants=filtered_restaurants,
+        selected_restaurants=selected_restaurants,
+        selected_prices=selected_prices,
+        sort_order=sort_order,
+        search_query=search_query)
 
 @app.route("/registrera", methods=["GET", "POST"])
 def registrera():
